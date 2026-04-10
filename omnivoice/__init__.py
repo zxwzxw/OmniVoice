@@ -19,10 +19,19 @@ try:
 except PackageNotFoundError:
     __version__ = "0.0.0"
 
-from omnivoice.models.omnivoice import (
-    OmniVoice,
-    OmniVoiceConfig,
-    OmniVoiceGenerationConfig,
-)
+
+def __getattr__(name: str):
+    if name in ("OmniVoice", "OmniVoiceConfig", "OmniVoiceGenerationConfig"):
+        from omnivoice.models.omnivoice import (
+            OmniVoice,
+            OmniVoiceConfig,
+            OmniVoiceGenerationConfig,
+        )
+        globals()["OmniVoice"] = OmniVoice
+        globals()["OmniVoiceConfig"] = OmniVoiceConfig
+        globals()["OmniVoiceGenerationConfig"] = OmniVoiceGenerationConfig
+        return globals()[name]
+    raise AttributeError(f"module 'omnivoice' has no attribute {name!r}")
+
 
 __all__ = ["OmniVoice", "OmniVoiceConfig", "OmniVoiceGenerationConfig"]
