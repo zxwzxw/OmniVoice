@@ -209,13 +209,14 @@ audio = model.generate(text="He plays the [B EY1 S] guitar while catching a [B A
 
 ## Command-Line Tools
 
-Three CLI entry points are provided. The CLI tools support all features available in the Python API (voice cloning, voice design, auto voice, generation parameters, etc.) — all controlled via command-line arguments.
+Four CLI entry points are provided. The CLI tools support all features available in the Python API (voice cloning, voice design, auto voice, generation parameters, etc.) — all controlled via command-line arguments.
 
 | Command | Description | Source |
 |---|---|---|
 | `omnivoice-demo` | Interactive Gradio web demo | [omnivoice/cli/demo.py](omnivoice/cli/demo.py) |
 | `omnivoice-infer` | Single-item inference | [omnivoice/cli/infer.py](omnivoice/cli/infer.py) |
 | `omnivoice-infer-batch` | Batch inference across multiple GPUs | [omnivoice/cli/infer_batch.py](omnivoice/cli/infer_batch.py) |
+| `omnivoice-dialogue-demo` | Dual-speaker JSON dialogue web demo | [omnivoice/cli/dialogue_demo.py](omnivoice/cli/dialogue_demo.py) |
 
 ### Demo
 
@@ -224,6 +225,23 @@ omnivoice-demo --ip 0.0.0.0 --port 8001
 ```
 
 Provides a web UI for voice cloning and voice design. See `omnivoice-demo --help` for all options.
+
+### Dialogue Demo
+
+```bash
+omnivoice-dialogue-demo --ip 0.0.0.0 --port 8002
+```
+
+Provides a web UI for rendering a two-speaker dialogue from one JSON script plus two cloned reference voices.
+
+Features:
+
+- reads `expressive_dialogue` or `clean_dialogue` from the input JSON
+- supports one reference audio for `Speaker 1` and one for `Speaker 2`
+- renders a single mixed WAV and matching transcript
+- includes a natural dialogue mode with clause splitting, dynamic pauses, and short-reply overlap
+
+See [docs/dialogue_demo.md](docs/dialogue_demo.md) for setup and usage details.
 
 ### Single Inference
 
